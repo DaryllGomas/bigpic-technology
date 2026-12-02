@@ -116,7 +116,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Git & Deployment
 
-- **Repository**: Already set up at C:\Users\Iccanui\Documents\Projects\BigPicSolutions
+- **Repository**: Already set up at <your local clone>
 - **Branch**: `main` (deploy directly from root)
 - **Deployment**: Push to GitHub, GitHub Pages serves automatically
 - **Custom domain**: CNAME file configured for bigpicsolutions.com

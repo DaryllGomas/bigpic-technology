@@ -19,7 +19,7 @@ Follow these steps to deploy your Big Pic Solutions website to GitHub Pages with
 
 ### Option A: Using Git Command Line
 ```bash
-cd C:\Users\Iccanui\Documents\Projects\BigPicSolutions
+cd <your local clone>
 git init
 git add .
 git commit -m "Initial commit"

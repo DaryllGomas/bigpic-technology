@@ -85,7 +85,7 @@ BigPicSolutions/
   - Added interactive hover effects and transitions
   - Implemented contact form with validation
 - **2024-01-XX**: Project deployed to local directory
-  - Created project in C:\Users\Iccanui\Documents\Projects\BigPicSolutions
+  - Created project in <your local clone>
   - Added README.md for project documentation
   - Ready for testing and deployment
 - **2024-01-XX**: Major content update based on detailed capabilities
