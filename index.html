@@ -1221,6 +1221,34 @@
         }
         @media (prefers-reduced-motion:reduce){.web-step::after{display:none}.web-step:nth-child(4) .web-node{animation:none}}
 
+        /* Websites: recent work before/after slider (2026-12-02) */
+        .web-work{display:grid;grid-template-columns:1fr 480px;gap:4.5rem;align-items:center;margin-top:5.5rem}
+        .web-work-text{padding:2.5rem;border:1px solid rgba(232,184,125,.16);border-radius:8px;background:rgba(10,15,26,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+        .web-work-text h3{font-family:var(--font-display);font-weight:500;font-size:1.875rem;margin:.1rem 0 1.1rem}
+        .web-work-text p{font-size:1.0625rem;color:var(--mist);line-height:1.8;max-width:520px}
+        .web-work-text .go{display:inline-block;margin-top:1.4rem;font-family:var(--font-display);font-size:.875rem;color:var(--dawn);text-decoration:none;border-bottom:1px solid rgba(232,184,125,.4);padding-bottom:2px}
+        .web-work-text .go:hover{border-color:var(--dawn)}
+        .ba{position:relative;margin:0;border-radius:8px;overflow:hidden;max-height:calc(100vh - 120px);border:1px solid rgba(232,184,125,.28);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 70px rgba(232,184,125,.10);aspect-ratio:1020/1720;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#0d1a0d}
+        .ba img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+        .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+        .ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:linear-gradient(180deg,var(--dawn),var(--coral));box-shadow:0 0 16px rgba(232,184,125,.75);pointer-events:none}
+        .ba-knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(10,15,26,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--dawn);box-shadow:0 0 22px rgba(232,184,125,.55)}
+        .ba-knob::before,.ba-knob::after{content:'';position:absolute;top:50%;width:7px;height:7px;border-top:2px solid var(--dawn);border-left:2px solid var(--dawn)}
+        .ba-knob::before{left:12px;transform:translateY(-50%) rotate(-45deg)}
+        .ba-knob::after{right:12px;transform:translateY(-50%) rotate(135deg)}
+        .ba-tag{position:absolute;top:1rem;font-family:var(--font-display);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;padding:.4rem .75rem;border-radius:99px;background:rgba(10,15,26,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(232,184,125,.3);color:var(--light);pointer-events:none}
+        .ba-tag.l{left:1rem}
+        .ba-tag.r{right:1rem;color:var(--dawn)}
+        .ba-range{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+        .ba:focus-within .ba-knob{outline:2px solid var(--light);outline-offset:3px}
+        html.dawn-active .web-work-text h3{text-shadow:0 2px 18px rgba(10,15,26,.7)}
+        html.dawn-active .web-work-text p{text-shadow:0 1px 12px rgba(10,15,26,.6)}
+        @media (max-width:900px){
+            .web-work{grid-template-columns:1fr;gap:2.5rem;margin-top:4rem}
+            .web-work-text{padding:2rem 1.5rem}
+            .ba{width:100%;max-width:480px;margin:0 auto}
+        }
+
         /* Hero fix (2026-12-02): the button and the Human / AI / Tomorrow line join the normal
            flow, so they always sit below the intro text instead of on top of it (they were pinned
            to the bottom of the screen and covered the text on phones and on 1366/1440 laptops).
@@ -1541,6 +1569,21 @@
                 <p>A simple shared folder for sending files, and a private preview when you want to see changes first.</p>
             </div>
         </div>
+        <div class="web-work reveal">
+            <div class="web-work-text">
+                <div class="builds-h">Recent work</div>
+                <h3>Dennis Gomas Ministries</h3>
+                <p>It came to me as a folder of files saved in 2016, with an empty white box where the contact form should be. Today it's live on the ministry's own hosting with the padlock, the new contact form delivers to the right inbox, and changes go in as they're asked for.</p>
+                <a class="go" href="https://dennisgomas.com/" target="_blank" rel="noopener">See it live ›</a>
+            </div>
+            <figure class="ba" style="--pos:50%">
+                <img src="assets/images/work/contact-after.webp" alt="The contact page today: a new contact form" width="1020" height="1720" loading="lazy" draggable="false">
+                <div class="ba-before"><img src="assets/images/work/contact-before.webp" alt="The contact page as received: an empty white box where the form should be" width="1020" height="1720" loading="lazy" draggable="false"></div>
+                <span class="ba-tag l">As received</span><span class="ba-tag r">Live today</span>
+                <div class="ba-line"><span class="ba-knob"></span></div>
+                <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the contact page as received and live today">
+            </figure>
+        </div>
       </div>
     </section>
 
@@ -1658,6 +1701,48 @@
             starsContainer.appendChild(star);
         }
         }
+
+        // Before/after slider: drag (mouse or finger) or arrow keys; one gentle sweep the first time it shows
+        document.querySelectorAll('.ba').forEach(function (ba) {
+            var range = ba.querySelector('.ba-range'), drag = false;
+            function set(p) { p = Math.max(0, Math.min(100, p)); ba.style.setProperty('--pos', p + '%'); range.value = p; }
+            function at(e) { var b = ba.getBoundingClientRect(); set((e.clientX - b.left) / b.width * 100); }
+            range.addEventListener('input', function () { set(+range.value); });
+            // Mouse/pen: drag at once. Finger: only after a sideways move, so a thumb can still scroll the page.
+            var pend = null;
+            ba.addEventListener('pointerdown', function (e) {
+                if (e.pointerType === 'touch') { pend = { x: e.clientX, y: e.clientY }; return; }
+                e.preventDefault(); drag = true; ba.setPointerCapture(e.pointerId); at(e); range.focus({ preventScroll: true });
+            });
+            ba.addEventListener('pointermove', function (e) {
+                if (pend && !drag) {
+                    var dx = e.clientX - pend.x, dy = e.clientY - pend.y;
+                    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { drag = true; ba.setPointerCapture(e.pointerId); }
+                }
+                if (drag) at(e);
+            });
+            ba.addEventListener('pointerup', function () { drag = false; pend = null; });
+            ba.addEventListener('pointercancel', function () { drag = false; pend = null; });
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var swept = false;
+            new IntersectionObserver(function (es, o) {
+                if (swept || !es[0].isIntersecting) return;
+                swept = true; o.disconnect();
+                var keys = [[0, 50], [700, 78], [1500, 24], [2200, 50]], t0 = null;
+                function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+                function step(ts) {
+                    if (drag) return;
+                    if (t0 === null) t0 = ts;
+                    var t = ts - t0 - 600;
+                    if (t < 0) { requestAnimationFrame(step); return; }
+                    for (var i = 1; i < keys.length; i++) {
+                        if (t <= keys[i][0]) { var a = keys[i - 1], b = keys[i], k = ease((t - a[0]) / (b[0] - a[0])); set(a[1] + (b[1] - a[1]) * k); requestAnimationFrame(step); return; }
+                    }
+                    set(50);
+                }
+                requestAnimationFrame(step);
+            }, { threshold: 0.5 }).observe(ba);
+        });
 
         // Reveal animations
         const observer = new IntersectionObserver((entries) => {
