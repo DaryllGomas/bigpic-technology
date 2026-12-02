@@ -1220,6 +1220,19 @@
             .web-promises{grid-template-columns:1fr}
         }
         @media (prefers-reduced-motion:reduce){.web-step::after{display:none}.web-step:nth-child(4) .web-node{animation:none}}
+
+        /* Hero fix (2026-12-02): the button and the Human / AI / Tomorrow line join the normal
+           flow, so they always sit below the intro text instead of on top of it (they were pinned
+           to the bottom of the screen and covered the text on phones and on 1366/1440 laptops).
+           On phones the sun also sets into the bottom edge so it no longer sits behind words. */
+        .hero-cta{position:relative;bottom:auto;left:auto;transform:none;margin-top:.25rem}
+        .stats-bar{position:relative;bottom:auto;left:auto;transform:none;margin-top:3.5rem}
+        @media (max-width:768px){
+            .stats-bar{flex-direction:row;justify-content:center;gap:1.75rem}
+            .stat-value{font-size:1.5rem}
+            .celestial{bottom:-150px}
+            .celestial-glow{border-radius:50%}
+        }
     </style>
     <link rel="stylesheet" href="assets/dawn.css">
 </head>
