@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Keeps phones from turning the number into a tap-to-call link on their own. Daryll decides if he wants that. -->
+    <meta name="format-detection" content="telephone=no">
+    <title>Get Help · Big Pic Solutions</title>
+    <meta name="description" content="Remote help from Daryll at Big Pic Solutions, on your Windows PC or Mac. Call or text (503) 908-9466.">
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <!-- Same font request as index.html. Nothing new is loaded. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+/* GH:CSS:START */
+/* Get Help page. Same colours and fonts as index.html. Every rule sits under .gh so the page
+   can be dropped into the review file unchanged. No fixed bars, no scroll effects, larger type. */
+:root {
+    --deep: #0a0f1a;
+    --night: #121a2e;
+    --twilight: #1a2744;
+    --horizon: #2d4a6f;
+    --dawn: #e8b87d;
+    --sunrise: #f4a261;
+    --coral: #ef8354;
+    --light: #fdf6ec;
+    --mist: #c9d6df;
+    --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
+    color-scheme: dark;
+}
+html { background: var(--deep); }
+body { margin: 0; background: var(--deep); }
+body.gh-menu-open { overflow: hidden; }
+
+.gh {
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--light);
+    background: linear-gradient(180deg, var(--deep) 0%, var(--night) 45%, var(--deep) 100%);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+.gh *, .gh *::before, .gh *::after { box-sizing: border-box; }
+.gh :where(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; }
+.gh :where(ul, ol) { list-style: none; }
+.gh a:focus-visible, .gh button:focus-visible { outline: 2px solid var(--light); outline-offset: 3px; }
+
+/* Night sky and the dawn glow at the foot of the page (plain CSS, no script) */
+.gh-stars { position: absolute; inset: 0; pointer-events: none; }
+.gh-stars::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    box-shadow: 220px 625px #fffa,625px 366px #fffa,1268px 623px #fff7,1415px 724px #fff6,1732px 1463px #fffa,928px 609px #fff5,790px 970px #fff8,101px 228px #fff7,753px 1308px #fff5,1896px 666px #fff8,429px 1160px #fff5,645px 929px #fffa,977px 383px #fff7,1392px 1244px #fff8,1246px 1085px #fffa,264px 271px #fff6,309px 631px #fffa,1300px 844px #fff7,67px 856px #fff7,371px 541px #fff7,1010px 86px #fff5,1418px 1268px #fff9,1815px 81px #fff7,1541px 251px #fff9,877px 292px #fff7,1031px 465px #fffa,828px 745px #fff9,1331px 291px #fff9,1085px 1077px #fff5,1459px 935px #fff8,28px 208px #fff7,1840px 86px #fff5,1262px 1377px #fff6,968px 1276px #fff5,1323px 696px #fff6,1635px 183px #fffa,1577px 838px #fff7,1003px 854px #fff6,765px 1235px #fffa,48px 422px #fff7,1546px 1048px #fff9,1542px 749px #fff9,1040px 504px #fff9,410px 977px #fff7,1232px 1346px #fff6,591px 145px #fff8,684px 1389px #fff5,1708px 538px #fff9,936px 164px #fffa,1392px 318px #fff6,69px 821px #fffa,256px 993px #fff9,124px 1047px #fffa,1475px 915px #fffa,1112px 933px #fff7,1303px 564px #fff5,746px 1128px #fff5,1204px 453px #fff9,1409px 879px #fff5,594px 399px #fff8,200px 1037px #fffa,749px 724px #fff6,153px 1031px #fff6,588px 805px #fff7;
+}
+.gh-glow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 34rem;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 85% at 50% 100%, rgba(244, 162, 97, 0.28) 0%, rgba(239, 131, 84, 0.12) 40%, transparent 72%);
+}
+
+/* Top menu: same look as index.html, but it scrolls with the page */
+.gh-nav {
+    position: relative;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 1.5rem;
+    padding-left: max(4rem, env(safe-area-inset-left, 0px));
+    padding-right: max(4rem, env(safe-area-inset-right, 0px));
+}
+.gh-logo {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+.gh-logo svg { width: 32px; height: 32px; flex: none; }
+.gh-nav ul { display: flex; align-items: center; gap: 2.5rem; }
+.gh-nav ul a {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--mist);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+.gh-nav ul a:hover, .gh-nav ul a.nav-active, .gh-mobile-link.nav-active { color: var(--dawn); }
+.gh-nav ul a.nav-help, .gh-mobile-link.nav-help {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--deep);
+    background: linear-gradient(135deg, var(--dawn) 0%, var(--sunrise) 100%);
+    transition: box-shadow 0.3s ease;
+}
+.gh-nav ul a.nav-help { padding: 0.6rem 1.15rem; }
+.gh-nav ul a.nav-help:hover, .gh-mobile-link.nav-help:hover { color: var(--deep); box-shadow: 0 8px 28px rgba(232, 184, 125, 0.35); }
+
+.gh-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    position: relative;
+    z-index: 1001;
+}
+.gh-menu-btn span { width: 24px; height: 2px; background: var(--light); transition: all 0.3s ease; margin: 2px 0; }
+.gh-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.gh-menu-btn.active span:nth-child(2) { opacity: 0; }
+.gh-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+
+.gh-mobile-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(10, 15, 26, 0.98);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    padding-top: 100px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+.gh-mobile-nav.active { transform: translateX(0); }
+.gh-mobile-nav ul { display: flex; flex-direction: column; align-items: center; gap: 2rem; font-size: 1rem; line-height: normal; }
+.gh-mobile-link {
+    font-family: var(--font-display);
+    color: var(--light);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 400;
+    padding: 1rem 2rem;
+    transition: color 0.3s ease;
+}
+.gh-mobile-link:hover { color: var(--dawn); }
+.gh-mobile-link.nav-help { padding: 0.9rem 2.5rem; }
+
+/* Shared page column */
+.gh-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+
+/* Headline */
+.gh-head { text-align: center; padding-block: 3rem 3.5rem; }
+.gh-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dawn);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.gh-eyebrow::before, .gh-eyebrow::after { content: ""; width: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--dawn)); }
+.gh-eyebrow::after { background: linear-gradient(90deg, var(--dawn), transparent); }
+.gh h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin-bottom: 1.5rem;
+}
+.gh h1 strong {
+    font-weight: 600;
+    color: var(--dawn);
+    background: linear-gradient(135deg, var(--dawn) 0%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.gh-sub { font-size: clamp(1.3rem, 2.4vw, 1.5rem); line-height: 1.6; color: var(--mist); max-width: 32em; margin: 0 auto; text-wrap: balance; }
+
+/* Section headings */
+.gh h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+}
+.gh h2 strong { font-weight: 600; }
+.gh-block { padding-block: 0 2rem; }
+
+/* The three steps */
+.gh-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.gh-step {
+    position: relative;
+    min-width: 0;
+    background: linear-gradient(135deg, rgba(26, 39, 68, 0.62) 0%, rgba(18, 26, 46, 0.62) 100%);
+    border: 1px solid rgba(232, 184, 125, 0.22);
+    padding: 1.75rem 1.75rem 2rem;
+}
+.gh-step::before { content: ""; position: absolute; top: -1px; left: -1px; width: 72px; height: 2px; background: linear-gradient(90deg, var(--dawn), transparent); }
+.gh-pic { height: 150px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; }
+.gh-pic svg { height: 100%; width: auto; max-width: 100%; display: block; }
+.gh-pic .l { fill: none; stroke: var(--dawn); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gh-pic .s { fill: rgba(232, 184, 125, 0.12); stroke: var(--dawn); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gh-pic .w { fill: none; stroke: var(--mist); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+.gh-pic .f { fill: var(--dawn); stroke: none; }
+.gh-pic .btn-text { fill: var(--deep); font-family: var(--font-display); font-size: 13px; font-weight: 600; }
+.gh-pic .ptr { fill: var(--light); stroke: var(--deep); stroke-width: 1.5; stroke-linejoin: round; }
+.gh-step-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.75rem; }
+.gh-num {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 2px solid var(--dawn);
+    color: var(--dawn);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.gh h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; line-height: 1.25; }
+.gh-step p { font-size: 1.25rem; line-height: 1.55; }
+.gh-step .gh-tel { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.3; color: var(--dawn); white-space: nowrap; margin-bottom: 0.25rem; }
+
+/* Already set up? */
+.gh-already {
+    border-left: 3px solid var(--dawn);
+    background: rgba(26, 39, 68, 0.55);
+    padding: 1.25rem 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1.55;
+}
+.gh-already strong { font-family: var(--font-display); font-weight: 600; color: var(--dawn); margin-right: 0.25rem; }
+
+/* Safety card and Good to know */
+.gh-two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
+.gh-card { min-width: 0; padding: 1.75rem; background: rgba(18, 26, 46, 0.82); border: 1px solid rgba(232, 184, 125, 0.22); }
+.gh-card.gh-safe { border-color: rgba(244, 162, 97, 0.6); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); }
+.gh-card h2 { font-size: 1.6rem; font-weight: 500; margin-bottom: 1.25rem; }
+.gh-card ul { display: grid; gap: 1rem; }
+.gh-card li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.9rem; align-items: start; font-size: 1.2rem; line-height: 1.5; }
+.gh-card li svg { width: 2rem; height: 2rem; margin-top: 0.1rem; fill: none; stroke: var(--dawn); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.gh-card li b { font-family: var(--font-display); font-weight: 600; }
+.gh-know li { grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.75rem; }
+.gh-know li::before { content: ""; width: 1.25rem; height: 2px; background: var(--dawn); margin-top: 0.85rem; }
+
+/* The number, large */
+.gh-call { text-align: center; padding-block: 2.5rem 5rem; }
+.gh-call-label { font-family: var(--font-display); font-size: 1.4rem; color: var(--mist); margin-bottom: 0.5rem; }
+.gh-call-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.2rem, 9.5vw, 4.75rem);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    color: var(--light);
+    white-space: nowrap;
+    -webkit-user-select: all;
+    user-select: all;
+}
+
+/* Footer: same as index.html */
+.gh-footer {
+    position: relative;
+    z-index: 1;
+    padding-block: 2.5rem;
+    padding-left: max(4rem, env(safe-area-inset-left, 0px));
+    padding-right: max(4rem, env(safe-area-inset-right, 0px));
+    border-top: 1px solid rgba(232, 184, 125, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    font-family: var(--font-display);
+}
+.gh-footer-brand { font-size: 0.875rem; color: var(--mist); }
+.gh-footer-info { font-size: 0.75rem; color: var(--mist); opacity: 0.7; text-align: right; }
+
+@media (max-width: 1024px) {
+    .gh-nav { padding-left: max(2rem, env(safe-area-inset-left, 0px)); padding-right: max(2rem, env(safe-area-inset-right, 0px)); }
+    .gh-nav ul { gap: 1.5rem; }
+}
+@media (max-width: 900px) {
+    .gh-steps, .gh-two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 620px) and (max-width: 900px) {
+    .gh-step { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 1.75rem; }
+    .gh-pic { margin-bottom: 0; grid-row: 1 / span 2; align-self: center; }
+    .gh-step-head { align-self: end; }
+    .gh-step-body { align-self: start; }
+}
+@media (max-width: 768px) {
+    .gh-nav ul { display: none; }
+    .gh-menu-btn { display: flex; }
+    .gh-mobile-nav { display: block; }
+    .gh-head { padding-block: 1.5rem 2.5rem; }
+    .gh-step { padding: 1.5rem 1.25rem 1.75rem; }
+    .gh-card { padding: 1.5rem 1.25rem; }
+    .gh-footer { flex-direction: column; text-align: center; padding-left: max(2rem, env(safe-area-inset-left, 0px)); padding-right: max(2rem, env(safe-area-inset-right, 0px)); }
+    .gh-footer-info { text-align: center; }
+}
+/* GH:CSS:END */
+    </style>
+</head>
+<body>
+<!-- GH:PAGE:START -->
+<div class="gh">
+    <div class="gh-stars" aria-hidden="true"></div>
+    <div class="gh-glow" aria-hidden="true"></div>
+
+    <nav class="gh-nav" aria-label="Main">
+        <a href="https://bigpicsolutions.com" class="gh-logo">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="16" cy="16" r="12"/>
+                <circle cx="16" cy="16" r="4"/>
+                <line x1="16" y1="4" x2="16" y2="8"/>
+                <line x1="16" y1="24" x2="16" y2="28"/>
+                <line x1="4" y1="16" x2="8" y2="16"/>
+                <line x1="24" y1="16" x2="28" y2="16"/>
+            </svg>
+            BIG PIC SOLUTIONS
+        </a>
+
+        <button class="gh-menu-btn" id="gh-menu-btn" aria-label="Toggle mobile menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul>
+            <li><a href="https://bigpicsolutions.com">Home</a></li>
+            <li><a href="/" class="nav-active">Technology</a></li>
+            <li><a href="https://studio.bigpicsolutions.com/">Studios</a></li>
+            <li><a href="https://daryllgomas.com/" target="_blank">About Me</a></li>
+            <li><a href="/help/" class="nav-help" aria-current="page">Get Help</a></li>
+        </ul>
+    </nav>
+
+    <!-- GH:MOBILE-MENU:START -->
+    <div class="gh-mobile-nav" id="gh-mobile-nav">
+        <ul>
+            <li><a href="https://bigpicsolutions.com" class="gh-mobile-link">Home</a></li>
+            <li><a href="/" class="gh-mobile-link nav-active">Technology</a></li>
+            <li><a href="https://studio.bigpicsolutions.com/" class="gh-mobile-link">Studios</a></li>
+            <li><a href="https://daryllgomas.com/" target="_blank" class="gh-mobile-link">About Me</a></li>
+            <li><a href="/help/" class="gh-mobile-link nav-help" aria-current="page">Get Help</a></li>
+        </ul>
+    </div>
+    <!-- GH:MOBILE-MENU:END -->
+
+    <main>
+        <header class="gh-wrap gh-head">
+            <p class="gh-eyebrow">BigPic Support</p>
+            <h1>Get <strong>help</strong> with your computer</h1>
+            <p class="gh-sub">Daryll connects to your Windows PC or Mac over the internet and helps you while you watch.</p>
+        </header>
+
+        <section class="gh-wrap gh-block" aria-labelledby="gh-how">
+            <h2 id="gh-how">How to <strong>get help</strong></h2>
+            <ol class="gh-steps">
+                <li class="gh-step">
+                    <div class="gh-pic">
+                        <svg viewBox="12 2 240 150" role="img" aria-label="A telephone and a text message">
+                            <circle class="s" cx="89" cy="79" r="46"/>
+                            <path class="l" d="M70 54h9l5 12-7 5a34 34 0 0 0 20 20l5-7 12 5v9a6 6 0 0 1-6 6A44 44 0 0 1 64 60a6 6 0 0 1 6-6z"/>
+                            <path class="s" d="M164 26h48a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-30l-14 14V74h-4a12 12 0 0 1-12-12V38a12 12 0 0 1 12-12z"/>
+                            <circle class="f" cx="174" cy="50" r="3.5"/>
+                            <circle class="f" cx="188" cy="50" r="3.5"/>
+                            <circle class="f" cx="202" cy="50" r="3.5"/>
+                        </svg>
+                    </div>
+                    <div class="gh-step-head"><span class="gh-num" aria-hidden="true">1</span><h3>Call or text Daryll</h3></div>
+                    <div class="gh-step-body">
+                        <p class="gh-tel">(503) 908-9466</p>
+                        <p>Tell him what is going wrong.</p>
+                    </div>
+                </li>
+                <li class="gh-step">
+                    <div class="gh-pic">
+                        <svg viewBox="19 0 240 150" role="img" aria-label="A phone showing a message with a link, and an envelope">
+                            <rect class="l" x="58" y="10" width="78" height="130" rx="14"/>
+                            <path class="w" d="M88 23h18"/>
+                            <rect class="s" x="68" y="42" width="58" height="48" rx="10"/>
+                            <path class="l" d="M93 56h-5a6 6 0 0 0 0 12h5M101 56h5a6 6 0 0 1 0 12h-5M92 62h10"/>
+                            <path class="l" d="M80 79h34"/>
+                            <path class="w" d="M70 106h40M70 118h26"/>
+                            <rect class="s" x="156" y="50" width="68" height="48" rx="6"/>
+                            <path class="l" d="M158 55l32 24 32-24"/>
+                        </svg>
+                    </div>
+                    <div class="gh-step-head"><span class="gh-num" aria-hidden="true">2</span><h3>Daryll sends you a link</h3></div>
+                    <div class="gh-step-body">
+                        <p>He sends you your own setup link by text or email.</p>
+                    </div>
+                </li>
+                <li class="gh-step">
+                    <div class="gh-pic">
+                        <svg viewBox="0 0 240 150" role="img" aria-label="A laptop showing a checklist and an Accept button">
+                            <rect class="l" x="44" y="12" width="152" height="100" rx="7"/>
+                            <path class="s" d="M24 120h192v4a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8z"/>
+                            <circle class="l" cx="66" cy="36" r="7"/>
+                            <path class="l" d="M62.5 36l2.5 2.8 4.5-5.4"/>
+                            <path class="w" d="M82 36h42"/>
+                            <circle class="l" cx="66" cy="59" r="7"/>
+                            <path class="l" d="M62.5 59l2.5 2.8 4.5-5.4"/>
+                            <path class="w" d="M82 59h32"/>
+                            <circle class="l" cx="66" cy="82" r="7"/>
+                            <path class="l" d="M62.5 82l2.5 2.8 4.5-5.4"/>
+                            <path class="w" d="M82 82h26"/>
+                            <rect class="f" x="120" y="58" width="64" height="28" rx="5"/>
+                            <text class="btn-text" x="150" y="76.5" text-anchor="middle">Accept</text>
+                            <path class="ptr" d="M176 80v17l4.6-4 3.6 7.4 3.2-1.6-3.6-7.2h6z"/>
+                        </svg>
+                    </div>
+                    <div class="gh-step-head"><span class="gh-num" aria-hidden="true">3</span><h3>Open the link and follow the steps</h3></div>
+                    <div class="gh-step-body">
+                        <p>It takes about five minutes. Then Daryll connects and you click Accept.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="gh-wrap gh-block" aria-label="Already set up">
+            <p class="gh-already"><strong>Already set up?</strong> Open RustDesk on your computer, call Daryll, and click Accept when he connects.</p>
+        </section>
+
+        <div class="gh-wrap gh-block gh-two">
+            <section class="gh-card gh-safe" aria-labelledby="gh-safe">
+                <h2 id="gh-safe">How BigPic Support works</h2>
+                <ul>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h3l1.6 4.2-2.3 1.6a12 12 0 0 0 5.4 5.4l1.6-2.3 4.2 1.6v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 5 5.5a2 2 0 0 1 2-2z"/></svg>
+                        <div><b>You ask, we connect.</b> Daryll only connects when you've asked for help.</div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.3l2.9 3 5.6-6.3"/></svg>
+                        <div><b>You say yes.</b> A box pops up on your screen. Click Accept to let Daryll in.</div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <div><b>You can see it.</b> A small bar shows while Daryll is connected. Close it any time to end.</div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>
+                        <div><b>We keep watch.</b> We get a message whenever a support session starts.</div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 2.8v5.7c0 4.4-3.1 7.9-7.5 9.5-4.4-1.6-7.5-5.1-7.5-9.5V5.8z"/><path d="M8.7 12.2l2.4 2.4 4.3-4.8"/></svg>
+                        <div><b>Stay safe.</b> BigPic never asks for a code unless Daryll is on the phone with you.</div>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="gh-card gh-know" aria-labelledby="gh-know">
+                <h2 id="gh-know">Good to know</h2>
+                <ul>
+                    <li><div>The app on your computer is called RustDesk.</div></li>
+                    <li><div>Daryll never calls you out of the blue asking to connect.</div></li>
+                    <li><div>If someone else asks you to install remote software, hang up and call Daryll.</div></li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="gh-wrap gh-call" aria-label="Phone number">
+            <p class="gh-call-label">Call or text Daryll</p>
+            <p class="gh-call-num">(503) 908-9466</p>
+        </section>
+    </main>
+
+    <footer class="gh-footer">
+        <div class="gh-footer-brand">Big Pic Solutions · Portland, Oregon</div>
+        <div class="gh-footer-info">© 2007–2026 · Human Intelligence + AI</div>
+    </footer>
+</div>
+<!-- GH:PAGE:END -->
+
+    <script>
+        // Phone menu: open and close (same behaviour as index.html). The only script on this page.
+        (function () {
+            var btn = document.getElementById('gh-menu-btn');
+            var menu = document.getElementById('gh-mobile-nav');
+            if (!btn || !menu) return;
+            function close() {
+                menu.classList.remove('active');
+                btn.classList.remove('active');
+                document.body.classList.remove('gh-menu-open');
+            }
+            function toggle() {
+                if (menu.classList.contains('active')) { close(); return; }
+                menu.classList.add('active');
+                btn.classList.add('active');
+                document.body.classList.add('gh-menu-open');
+            }
+            btn.addEventListener('click', toggle);
+            menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+            menu.addEventListener('click', function (e) { if (e.target === menu) close(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+            window.addEventListener('resize', function () { if (window.innerWidth > 768) close(); });
+        })();
+    </script>
+</body>
+</html>

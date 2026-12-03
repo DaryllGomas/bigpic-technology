@@ -1233,6 +1233,35 @@
             .celestial{bottom:-150px}
             .celestial-glow{border-radius:50%}
         }
+
+        /* Get Help (2026-12-02, from the 12-01 mock-up): a gold Get Help button in the menus and
+           beside "Begin the Journey"; "Support" renamed "Support the dev" (still the donation box). */
+        nav ul { align-items: center; }
+        nav ul a { white-space: nowrap; }
+        nav a.nav-help, .mobile-nav-link.nav-help {
+            display: inline-block; font-weight: 600; color: var(--deep);
+            background: linear-gradient(135deg, var(--dawn) 0%, var(--sunrise) 100%);
+            transition: box-shadow 0.3s ease;
+        }
+        nav a.nav-help { padding: 0.6rem 1.15rem; }
+        .mobile-nav-link.nav-help { padding: 0.9rem 2.5rem; }
+        nav a.nav-help:hover, .mobile-nav-link.nav-help:hover { color: var(--deep); box-shadow: 0 8px 28px rgba(232, 184, 125, 0.35); }
+        nav a.nav-help:focus-visible, .mobile-nav-link.nav-help:focus-visible, .hero-help:focus-visible { outline: 2px solid var(--light); outline-offset: 3px; }
+        .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: .25rem; position: relative; z-index: 20; }
+        .hero-actions .hero-cta { margin-top: 0; }
+        .hero-help {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            font-family: var(--font-display); font-size: 0.9375rem; font-weight: 500;
+            color: var(--light); background: rgba(10, 15, 26, 0.6); border: 1px solid var(--dawn);
+            padding: 1rem 2rem; text-decoration: none; white-space: nowrap;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+        .hero-help:hover { background: rgba(232, 184, 125, 0.18); color: var(--dawn); }
+        .hero-help svg { width: 18px; height: 18px; flex: none; }
+        @media (max-width: 768px) { .hero-actions { flex-direction: column; align-items: center; gap: .85rem; } .hero-actions a { min-width: 240px; justify-content: center; } }
+        @media (min-width: 769px) and (max-width: 1200px) { nav { padding: 1.5rem 2.5rem; } nav ul { gap: 1.75rem; } }
+        @media (min-width: 769px) and (max-width: 1024px) { nav { padding: 1.5rem 2rem; } nav ul { gap: 1.25rem; } }
+        @media (min-width: 769px) and (max-width: 900px) { nav { padding: 1.5rem 1.25rem; } nav ul { gap: .8rem; } nav a.nav-help { padding: 0.6rem 0.9rem; } }
     </style>
     <link rel="stylesheet" href="assets/dawn.css">
 </head>
@@ -1275,7 +1304,8 @@
 <li><a href="https://markets.bigpicsolutions.com">Markets</a></li>
 -->
             <li><a href="https://daryllgomas.com/" target="_blank">About Me</a></li>
-            <li><a href="#support" data-support-open>&#9825; Support</a></li>
+            <li><a href="#support" data-support-open>&#9825; Support the dev</a></li>
+            <li><a href="/help/" class="nav-help">Get Help</a></li>
         </ul>
     </nav>
 
@@ -1290,7 +1320,8 @@
 <li><a href="https://markets.bigpicsolutions.com" class="mobile-nav-link">Markets</a></li>
 -->
             <li><a href="https://daryllgomas.com/" target="_blank" class="mobile-nav-link">About Me</a></li>
-            <li><a href="#support" data-support-open class="mobile-nav-link">&#9825; Support</a></li>
+            <li><a href="#support" data-support-open class="mobile-nav-link">&#9825; Support the dev</a></li>
+            <li><a href="/help/" class="mobile-nav-link nav-help">Get Help</a></li>
         </ul>
     </div>
 
@@ -1314,12 +1345,22 @@
             </p>
             </div>
 
+        <div class="hero-actions">
         <a href="#contact" class="hero-cta">
             <span>Begin the Journey</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
         </a>
+        <a href="/help/" class="hero-help">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3.5"/>
+                <path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>
+            </svg>
+            Get Help
+        </a>
+        </div>
 
         <div class="stats-bar">
             <div class="stat">
