@@ -1312,6 +1312,9 @@
         .svc-kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:860px;margin:-1rem auto 3rem}
         .svc-kinds span{font-family:var(--font-display);font-size:.8125rem;letter-spacing:.04em;color:var(--light);padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(232,184,125,.25);background:rgba(232,184,125,.06);box-shadow:0 0 18px rgba(232,184,125,.06) inset}
         .svc-body .web-promises.svc-six{margin-bottom:4rem}
+        .svc-stats.svc-three{grid-template-columns:repeat(3,1fr)}
+        .svc-stats.svc-three .svc-stat span{max-width:280px;margin-left:auto;margin-right:auto}
+        .svc-body .builds{margin-bottom:0}
         .svc-note{max-width:760px;margin:0 auto 3rem;text-align:center;color:var(--mist);font-size:1rem;line-height:1.8}
         .svc-body .svc-one{margin:0 auto}
         .svc-body .builds-h{text-align:center}
@@ -1877,15 +1880,16 @@
               <p>Several AI models read the sources, and a local model on our own GPUs weighs what they say, so no single model's guess gets through.</p>
             </div>
           </div>
-          <div class="builds-h">The proof: my own data platform, running every day</div>
-          <div class="svc-stats">
-            <div class="svc-stat"><b>~30</b><span>always-on services on two servers</span></div>
-            <div class="svc-stat"><b>70+</b><span>live dashboard screens across four apps</span></div>
-            <div class="svc-stat"><b>54,779</b><span>data gaps caught and logged, never filled in</span></div>
-            <div class="svc-stat"><b>365,868</b><span>patterns tested against chance in one run</span></div>
+          <div class="builds-h">Real examples</div>
+          <div class="svc-stats svc-three">
+            <div class="svc-stat"><b>10</b><span>verified internet drops in 6 days, all on the provider's side: the evidence that won a client's billing dispute</span></div>
+            <div class="svc-stat"><b>22</b><span>security and AI news sources read every day and scored against the systems we actually run</span></div>
+            <div class="svc-stat"><b>6</b><span>security products compared for an IT company, then one picked for the job</span></div>
           </div>
-          <div class="builds svc-one">
-            <a class="build" href="https://daryllgomas.com/projects/market-data/" target="_blank" rel="noopener"><span class="k">Proof · market data</span><h3>See the whole platform</h3><p>Collectors, data checks, dashboards and alerts on market data, my personal research. The same skills work on your data.</p><span class="go">See how it works ›</span></a>
+          <div class="builds">
+            <div class="build"><span class="k">Evidence</span><h3>The outage the provider denied</h3><p>A client's internet kept dropping and the provider said it wasn't them. I set up a small monitor, logged every drop with proof of where it failed, and handed over the evidence as a report. The client won the billing dispute.</p></div>
+            <a class="build" href="https://daryllgomas.com/projects/tech-watch/" target="_blank" rel="noopener"><span class="k">Research</span><h3>Tech Watch</h3><p>Reads security and AI news, groups the articles into stories and scores them against what we run, so only what matters reaches us.</p><span class="go">See how it works ›</span></a>
+            <a class="build" href="https://daryllgomas.com/projects/market-data/" target="_blank" rel="noopener"><span class="k">Data platform</span><h3>Market data</h3><p>My own research platform: about 30 always-on services collecting, checking and charting data, with 70+ live dashboard screens.</p><span class="go">See how it works ›</span></a>
           </div>
           <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
         </div>
