@@ -1309,6 +1309,9 @@
         .svc-stat{background:rgba(9,14,27,.72);padding:2rem 1.5rem;text-align:center}
         .svc-stat b{display:block;font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.02em;background:linear-gradient(180deg,var(--light) 10%,var(--dawn) 60%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(244,162,97,.25))}
         .svc-stat span{display:block;margin-top:.6rem;font-size:.875rem;color:var(--mist);line-height:1.5}
+        .svc-kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:860px;margin:-1rem auto 3rem}
+        .svc-kinds span{font-family:var(--font-display);font-size:.8125rem;letter-spacing:.04em;color:var(--light);padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(232,184,125,.25);background:rgba(232,184,125,.06);box-shadow:0 0 18px rgba(232,184,125,.06) inset}
+        .svc-body .web-promises.svc-six{margin-bottom:4rem}
         .svc-note{max-width:760px;margin:0 auto 3rem;text-align:center;color:var(--mist);font-size:1rem;line-height:1.8}
         .svc-body .svc-one{margin:0 auto}
         .svc-body .builds-h{text-align:center}
@@ -1837,19 +1840,52 @@
         <div class="svc-body" data-lenis-prevent tabindex="-1">
           <div class="custom-head">
             <div class="section-label">Data Analytics &amp; Research</div>
-            <h2 class="section-title">Raw data in. <strong>A clear answer out.</strong></h2>
-            <p class="custom-then">Tested against chance before it's trusted.</p>
+            <h2 class="section-title">Your data, <strong>working for you</strong>.</h2>
+            <p class="custom-then">If your business writes it down, it can be measured.</p>
             <p class="custom-lead">Turn raw data into actionable insight. Custom dashboards, trend analysis, and AI-driven research.</p>
           </div>
-          <div class="svc-stats">
-            <div class="svc-stat"><b>20.1M</b><span>price bars across 2,372 symbols</span></div>
-            <div class="svc-stat"><b>70+</b><span>live dashboard screens across four apps</span></div>
-            <div class="svc-stat"><b>365,868</b><span>rule variants tested against chance in one run</span></div>
-            <div class="svc-stat"><b>54,779</b><span>data gaps logged and left empty, never filled in</span></div>
+          <div class="svc-kinds"><span>Sales</span><span>Inventory</span><span>Bookings</span><span>Website traffic</span><span>Support tickets</span><span>Field data</span><span>Spreadsheets</span><span>Any app with an API</span></div>
+          <div class="web-promises svc-six">
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M8 10h12v10H8zM28 10h12v10H28zM18 30h12v10H18z"/><path d="M14 20v5h20v-5M24 25v5"/></svg>
+              <h3>Collect</h3>
+              <p>Data pulled together from your apps, spreadsheets, websites and APIs, on a schedule, into one place.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg>
+              <h3>Check</h3>
+              <p>Every feed watched for gaps, stale numbers and bad values. Problems are flagged, never quietly filled in.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="28" rx="3"/><path d="M12 30l7-8 6 5 11-12"/><path d="M18 42h12"/></svg>
+              <h3>See</h3>
+              <p>Live dashboards and reports built around the questions you actually ask.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M24 6a12 12 0 0 1 12 12v8l4 6H8l4-6v-8A12 12 0 0 1 24 6z"/><path d="M20 38a4 4 0 0 0 8 0"/></svg>
+              <h3>Alert</h3>
+              <p>A heads-up when something you care about moves, with repeats and noise filtered out.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M10 38V22M20 38V12M30 38V26M40 38V16"/><path d="M6 38h38"/></svg>
+              <h3>Test</h3>
+              <p>Before a pattern drives a decision, it's tested against chance, so you act on what's real.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><circle cx="16" cy="18" r="6"/><circle cx="32" cy="18" r="6"/><circle cx="24" cy="32" r="6"/><path d="M20 22l2 5M28 22l-2 5"/></svg>
+              <h3>Research with AI</h3>
+              <p>Several AI models read the sources, and a local model on our own GPUs weighs what they say, so no single model's guess gets through.</p>
+            </div>
           </div>
-          <p class="svc-note">My own market-data platform, personal research and not for sale: collectors pull the data in, checks flag anything stale or missing, and dashboards show it. Figures as of 30 November 2026.</p>
+          <div class="builds-h">The proof: my own data platform, running every day</div>
+          <div class="svc-stats">
+            <div class="svc-stat"><b>~30</b><span>always-on services on two servers</span></div>
+            <div class="svc-stat"><b>70+</b><span>live dashboard screens across four apps</span></div>
+            <div class="svc-stat"><b>54,779</b><span>data gaps caught and logged, never filled in</span></div>
+            <div class="svc-stat"><b>365,868</b><span>patterns tested against chance in one run</span></div>
+          </div>
           <div class="builds svc-one">
-            <a class="build" href="https://daryllgomas.com/projects/market-data/" target="_blank" rel="noopener"><span class="k">Data platform</span><h3>Market data</h3><p>Collectors, time-series stores, analytics and dashboards on two home servers. Every signal is graded against what happened next.</p><span class="go">See how it works ›</span></a>
+            <a class="build" href="https://daryllgomas.com/projects/market-data/" target="_blank" rel="noopener"><span class="k">Proof · market data</span><h3>See the whole platform</h3><p>Collectors, data checks, dashboards and alerts on market data, my personal research. The same skills work on your data.</p><span class="go">See how it works ›</span></a>
           </div>
           <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
         </div>
