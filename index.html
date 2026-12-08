@@ -1310,6 +1310,7 @@
         .svc-stat b{display:block;font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.02em;background:linear-gradient(180deg,var(--light) 10%,var(--dawn) 60%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(244,162,97,.25))}
         .svc-stat span{display:block;margin-top:.6rem;font-size:.875rem;color:var(--mist);line-height:1.5}
         .svc-kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:860px;margin:-1rem auto 3rem}
+        .builds-h+.svc-kinds{margin-top:0}
         .svc-kinds span{font-family:var(--font-display);font-size:.8125rem;letter-spacing:.04em;color:var(--light);padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(232,184,125,.25);background:rgba(232,184,125,.06);box-shadow:0 0 18px rgba(232,184,125,.06) inset}
         .svc-body .web-promises.svc-six{margin-bottom:4rem}
         .svc-stats.svc-three{grid-template-columns:repeat(3,1fr)}
@@ -1621,15 +1622,19 @@
             <p class="custom-then">Find the leak. Fix it.</p>
             <p class="custom-lead">I work inside your business: I watch how the work really gets done, find where it loses hours or money, and fix it. It starts with a <strong>$450</strong> check of your biggest leak, credited to the fix. Then one fixed price for the fix, quoted before I start. If I find nothing worth fixing, you pay nothing.</p>
           </div>
+          <div class="builds-h">Where the hours and money usually leak</div>
+          <div class="svc-kinds"><span>Typing the same data twice</span><span>Invoices done by hand</span><span>Leads that slip through</span><span>Software nobody uses</span><span>Hours lost to reports</span><span>Questions only one person can answer</span></div>
           <ol class="web-path">
             <li class="web-step"><span class="web-node"></span><span class="n">01</span><h3>Watch</h3><p>I see how the work really gets done.</p></li>
             <li class="web-step"><span class="web-node"></span><span class="n">02</span><h3>Find</h3><p>A $450 check of your biggest leak of hours or money.</p></li>
             <li class="web-step"><span class="web-node"></span><span class="n">03</span><h3>Quote</h3><p>One fixed price for the fix, quoted before I start. The $450 is credited.</p></li>
             <li class="web-step"><span class="web-node"></span><span class="n">04</span><h3>Fix</h3><p>Built, handed over with a runbook, and kept running if you want.</p></li>
           </ol>
-          <div class="builds-h">Done on my own business first</div>
-          <div class="builds svc-one">
-            <a class="build" href="https://daryllgomas.com/projects/invoicing/" target="_blank" rel="noopener"><span class="k">Proof</span><h3>My own business</h3><p>I run it on tools I built instead of rented software. AI is the main running cost.</p><span class="go">See the invoicing app ›</span></a>
+          <div class="builds-h">Leaks I've found and fixed</div>
+          <div class="builds">
+            <div class="build"><span class="k">3 days → minutes</span><h3>Client contacts, by script</h3><p>At an IT company, collecting every client's contact details took the team 3 days by hand. I wrote a script that does it in minutes, any time.</p></div>
+            <div class="build"><span class="k">Answer in minutes</span><h3>Every email domain, checked</h3><p>When Google tightened its rules for senders, I wrote a check of every client's domain records, and the team had the list in minutes.</p></div>
+            <a class="build" href="https://daryllgomas.com/projects/invoicing/" target="_blank" rel="noopener"><span class="k">My own business</span><h3>Run on tools I built</h3><p>I run my business on tools I built instead of rented software. AI is the main running cost.</p><span class="go">See the invoicing app ›</span></a>
           </div>
           <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
         </div>
