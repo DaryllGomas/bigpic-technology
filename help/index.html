@@ -6,7 +6,7 @@
     <!-- Keeps phones from turning the number into a tap-to-call link on their own. Daryll decides if he wants that. -->
     <meta name="format-detection" content="telephone=no">
     <title>Get Help · Big Pic Solutions</title>
-    <meta name="description" content="Remote help from Daryll at Big Pic Solutions, on your Windows PC or Mac. Call or text (503) 908-9466.">
+    <meta name="description" content="Remote help from Daryll at Big Pic Solutions, on your Windows PC or Mac. Call, text or email Daryll.">
 
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <!-- Same font request as index.html. Nothing new is loaded. -->
@@ -283,6 +283,9 @@ body.gh-menu-open { overflow: hidden; }
 .gh-know li { grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.75rem; }
 .gh-know li::before { content: ""; width: 1.25rem; height: 2px; background: var(--dawn); margin-top: 0.85rem; }
 
+/* Number and email are written in by the script below, so scraper bots reading the raw page don't see them (2026-12-08) */
+.gh-step .gh-mail { font-family: var(--font-display); font-size: 1.05rem; color: var(--dawn); opacity: .85; margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+.gh-call-mail { font-family: var(--font-display); font-size: clamp(1.1rem, 4.6vw, 1.6rem); color: var(--dawn); margin-top: 0.75rem; overflow-wrap: anywhere; }
 /* The number, large */
 .gh-call { text-align: center; padding-block: 2.5rem 5rem; }
 .gh-call-label { font-family: var(--font-display); font-size: 1.4rem; color: var(--mist); margin-bottom: 0.5rem; }
@@ -408,9 +411,10 @@ body.gh-menu-open { overflow: hidden; }
                             <circle class="f" cx="202" cy="50" r="3.5"/>
                         </svg>
                     </div>
-                    <div class="gh-step-head"><span class="gh-num" aria-hidden="true">1</span><h3>Call or text Daryll</h3></div>
+                    <div class="gh-step-head"><span class="gh-num" aria-hidden="true">1</span><h3>Call, text or email Daryll</h3></div>
                     <div class="gh-step-body">
-                        <p class="gh-tel">(503) 908-9466</p>
+                        <p class="gh-tel" data-gh-c="KDUwMykgOTA4LTk0NjY="></p>
+                        <p class="gh-mail" data-gh-c="ZGFyeWxsQGJpZ3BpY3NvbHV0aW9ucy5jb20="></p>
                         <p>Tell him what is going wrong.</p>
                     </div>
                 </li>
@@ -500,9 +504,11 @@ body.gh-menu-open { overflow: hidden; }
             </section>
         </div>
 
-        <section class="gh-wrap gh-call" aria-label="Phone number">
-            <p class="gh-call-label">Call or text Daryll</p>
-            <p class="gh-call-num">(503) 908-9466</p>
+        <section class="gh-wrap gh-call" aria-label="Phone and email">
+            <p class="gh-call-label">Call, text or email Daryll</p>
+            <p class="gh-call-num" data-gh-c="KDUwMykgOTA4LTk0NjY="></p>
+            <p class="gh-call-mail" data-gh-c="ZGFyeWxsQGJpZ3BpY3NvbHV0aW9ucy5jb20="></p>
+            <noscript><p class="gh-call-label">Turn on JavaScript to see the number and email.</p></noscript>
         </section>
     </main>
 
@@ -514,7 +520,10 @@ body.gh-menu-open { overflow: hidden; }
 <!-- GH:PAGE:END -->
 
     <script>
-        // Phone menu: open and close (same behaviour as index.html). The only script on this page.
+        // Phone number and email: kept out of the raw HTML (scrapers), written in for people.
+        document.querySelectorAll('[data-gh-c]').forEach(function (el) { el.textContent = atob(el.getAttribute('data-gh-c')); });
+
+        // Phone menu: open and close (same behaviour as index.html).
         (function () {
             var btn = document.getElementById('gh-menu-btn');
             var menu = document.getElementById('gh-mobile-nav');
