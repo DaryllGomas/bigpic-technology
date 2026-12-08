@@ -237,6 +237,7 @@
 
   // ---------- Smooth scroll + scroll progress ----------
   var lenis = new Lenis({ lerp: 0.09 });
+  window.__dawnLenis = lenis;   // the service pop-ups pause smooth scroll while open
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
   gsap.ticker.lagSmoothing(0);

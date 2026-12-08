@@ -774,7 +774,7 @@
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 1px;
             background: rgba(232, 184, 125, 0.1);
             max-width: 1400px;
@@ -1250,6 +1250,96 @@
         @media (min-width: 769px) and (max-width: 1200px) { nav { padding: 1.5rem 2.5rem; } nav ul { gap: 1.75rem; } }
         @media (min-width: 769px) and (max-width: 1024px) { nav { padding: 1.5rem 2rem; } nav ul { gap: 1.25rem; } }
         @media (min-width: 769px) and (max-width: 900px) { nav { padding: 1.5rem 1.25rem; } nav ul { gap: .8rem; } nav a.nav-help { padding: 0.6rem 0.9rem; } }
+
+        /* ===== Service pop-ups (2026-12-08) ===== */
+        .service-card{cursor:pointer;outline:none}
+        .service-card:focus-visible{box-shadow:inset 0 0 0 1px var(--dawn),0 0 0 1px rgba(232,184,125,.35),0 0 30px rgba(232,184,125,.18)}
+        .svc-go{position:absolute;top:2.1rem;right:1.75rem;width:30px;height:30px;border-radius:50%;border:1px solid rgba(232,184,125,.28);display:grid;place-items:center;color:var(--dawn);opacity:.55;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+        .svc-go svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+        .service-card:hover .svc-go,.service-card:focus-visible .svc-go{opacity:1;border-color:var(--dawn);background:rgba(232,184,125,.1);box-shadow:0 0 18px rgba(232,184,125,.35)}
+        .service-card:hover .svc-go svg,.service-card:focus-visible .svc-go svg{transform:rotate(90deg)}
+        .svc-more{color:var(--dawn);white-space:nowrap}
+
+        html.svc-lock,html.svc-lock body{overflow:hidden}
+        .svc-modal{padding:0;border:0;background:transparent;color:var(--light);max-width:none;max-height:none;width:min(1160px,calc(100vw - 4rem));margin:auto;overflow:visible}
+        .svc-modal::backdrop{background:radial-gradient(ellipse at 50% 110%,rgba(239,131,84,.16),transparent 60%),rgba(5,8,16,.62);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);animation:svcFade .45s ease both}
+        .svc-modal.closing::backdrop{animation:svcFadeOut .32s ease both}
+        @keyframes svcFade{from{opacity:0}}
+        @keyframes svcFadeOut{to{opacity:0}}
+        .svc-panel{position:relative;display:flex;flex-direction:column;max-height:calc(100dvh - 4rem);border-radius:18px;overflow:hidden;isolation:isolate;
+            background:
+              radial-gradient(1px 1px at 12% 18%,rgba(253,246,236,.7),transparent 60%),
+              radial-gradient(1px 1px at 78% 9%,rgba(253,246,236,.55),transparent 60%),
+              radial-gradient(1.5px 1.5px at 64% 26%,rgba(253,246,236,.45),transparent 60%),
+              radial-gradient(1px 1px at 31% 7%,rgba(253,246,236,.5),transparent 60%),
+              radial-gradient(1px 1px at 91% 31%,rgba(253,246,236,.4),transparent 60%),
+              radial-gradient(1px 1px at 46% 14%,rgba(253,246,236,.35),transparent 60%),
+              linear-gradient(180deg,#090e1b 0%,#0e1528 45%,#151c38 78%,#241f3c 100%);
+            border:1px solid rgba(232,184,125,.22);
+            box-shadow:0 50px 140px rgba(0,0,0,.65),0 0 0 1px rgba(253,246,236,.03) inset,0 0 80px rgba(232,184,125,.07);
+            transform-origin:0 0;will-change:transform}
+        /* the sun rises at the foot of every pop-up */
+        .svc-panel::before{content:'';position:absolute;left:50%;bottom:-300px;width:1100px;height:560px;transform:translateX(-50%);pointer-events:none;z-index:-1;
+            background:radial-gradient(closest-side,rgba(253,246,236,.2) 0%,rgba(244,162,97,.17) 22%,rgba(239,131,84,.08) 50%,transparent 100%)}
+        .svc-panel::after{content:'';position:absolute;left:8%;right:8%;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(244,162,97,.9),rgba(253,246,236,.95),rgba(244,162,97,.9),transparent);box-shadow:0 0 18px rgba(244,162,97,.8),0 0 50px rgba(239,131,84,.5)}
+        .svc-modal[open] .svc-panel::before{animation:svcSun 1.4s cubic-bezier(.2,.8,.2,1) .15s both}
+        @keyframes svcSun{from{transform:translate(-50%,120px);opacity:0}}
+        .svc-bar{display:flex;align-items:center;gap:1rem;padding:1.15rem 1.25rem 1.15rem 2rem;border-bottom:1px solid rgba(232,184,125,.12);background:linear-gradient(180deg,rgba(9,14,27,.85),rgba(9,14,27,.55));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);flex:none}
+        .svc-bar-num{font-family:var(--font-display);font-size:.6875rem;letter-spacing:.15em;color:var(--dawn);opacity:.7}
+        .svc-bar-t{font-family:var(--font-display);font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);flex:1}
+        .svc-x{width:42px;height:42px;border-radius:50%;border:1px solid rgba(232,184,125,.3);background:rgba(232,184,125,.04);color:var(--light);display:grid;place-items:center;cursor:pointer;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+        .svc-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+        .svc-x:hover,.svc-x:focus-visible{border-color:var(--dawn);background:rgba(232,184,125,.14);box-shadow:0 0 20px rgba(232,184,125,.35);transform:rotate(90deg);outline:none}
+        .svc-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4rem 4.5rem 3.5rem;outline:none;scrollbar-width:thin;scrollbar-color:rgba(232,184,125,.35) transparent;position:relative}
+        .svc-body.custom,.svc-body.websites{background:none;overflow-x:hidden}
+        .svc-body.websites::before{display:none}
+        .svc-body .custom-head{margin-bottom:3.5rem}
+        .svc-body .section-title{font-size:clamp(1.9rem,3.6vw,3rem)}
+        .svc-body .promises{background:rgba(232,184,125,.12);border-radius:8px;overflow:hidden;margin-bottom:3.5rem}
+        .svc-body .promise{background:rgba(9,14,27,.7)}
+        .svc-body .web-path{background:rgba(9,14,27,.55);margin-bottom:3rem}
+        .svc-body .web-node{background:#0b1121;box-shadow:0 0 0 5px #0b1121,0 0 22px var(--c)}
+        .svc-body .web-promise{background:rgba(9,14,27,.6)}
+        .svc-body .web-promises{margin-bottom:3.5rem}
+        .svc-body .web-promises:last-of-type{margin-bottom:0}
+        .svc-body .builds.svc-two{grid-template-columns:repeat(2,1fr)}
+        .svc-body .builds.svc-one{grid-template-columns:1fr;max-width:560px}
+        .svc-body .build{background:rgba(9,14,27,.5)}
+        .svc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(232,184,125,.14);border:1px solid rgba(232,184,125,.14);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+        .svc-stat{background:rgba(9,14,27,.72);padding:2rem 1.5rem;text-align:center}
+        .svc-stat b{display:block;font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.02em;background:linear-gradient(180deg,var(--light) 10%,var(--dawn) 60%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(244,162,97,.25))}
+        .svc-stat span{display:block;margin-top:.6rem;font-size:.875rem;color:var(--mist);line-height:1.5}
+        .svc-note{max-width:760px;margin:0 auto 3rem;text-align:center;color:var(--mist);font-size:1rem;line-height:1.8}
+        .svc-body .svc-one{margin:0 auto}
+        .svc-body .builds-h{text-align:center}
+        .svc-foot{display:flex;justify-content:center;margin-top:3.5rem}
+        .svc-cta{font-family:var(--font-display);font-size:.9375rem;letter-spacing:.04em;color:var(--deep);background:linear-gradient(135deg,var(--light),var(--dawn) 45%,var(--sunrise));border:0;border-radius:999px;padding:1rem 2.1rem;cursor:pointer;box-shadow:0 10px 40px rgba(244,162,97,.35),0 0 0 1px rgba(253,246,236,.4) inset;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+        .svc-cta span{display:inline-block;transition:transform .3s}
+        .svc-cta:hover,.svc-cta:focus-visible{transform:translateY(-2px);box-shadow:0 16px 50px rgba(244,162,97,.5),0 0 0 1px rgba(253,246,236,.6) inset;outline:none}
+        .svc-cta:hover span{transform:translateX(4px)}
+        /* content rises in, one block after another */
+        .svc-modal[open] .svc-body>*{animation:svcRise .7s cubic-bezier(.2,.8,.2,1) both}
+        .svc-modal[open] .svc-body>*:nth-child(2){animation-delay:.08s}
+        .svc-modal[open] .svc-body>*:nth-child(3){animation-delay:.14s}
+        .svc-modal[open] .svc-body>*:nth-child(4){animation-delay:.2s}
+        .svc-modal[open] .svc-body>*:nth-child(n+5){animation-delay:.26s}
+        @keyframes svcRise{from{opacity:0;transform:translateY(18px)}}
+        @media (max-width:900px){
+            .svc-stats{grid-template-columns:repeat(2,1fr)}
+            .svc-body .builds.svc-two{grid-template-columns:1fr}
+        }
+        @media (max-width:768px){
+            .svc-modal{width:100vw;height:100dvh;max-height:100dvh;margin:0;inset:0}
+            .svc-panel{height:100dvh;max-height:100dvh;border-radius:0;border:0}
+            .svc-bar{padding:.85rem .9rem .85rem 1.25rem;padding-top:max(.85rem,env(safe-area-inset-top))}
+            .svc-body{padding:2.5rem 1.4rem calc(3rem + env(safe-area-inset-bottom));flex:1}
+            .svc-body .custom-head{margin-bottom:2.5rem}
+            .svc-body .section-title{font-size:1.85rem}
+            .svc-go{top:2.1rem;right:1.5rem}
+        }
+        @media (prefers-reduced-motion:reduce){
+            .svc-modal[open] .svc-body>*,.svc-modal[open] .svc-panel::before{animation:none}
+        }
     </style>
     <link rel="stylesheet" href="assets/dawn.css">
 </head>
@@ -1462,42 +1552,50 @@
         </div>
 
         <div class="services-grid">
-            <div class="service-card reveal">
+            <div class="service-card reveal" data-modal="forward-deployed" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="forward-deployed">
+                <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span>
                 <div class="service-num">01</div>
                 <div class="service-title">Your Forward Deployed Engineer</div>
                 <div class="service-desc">I work inside your business: I watch how the work really gets done, find where it loses hours or money, and fix it. It starts with a <strong>$450</strong> check of your biggest leak, credited to the fix. Then one fixed price for the fix, quoted before I start. If I find nothing worth fixing, you pay nothing.</div>
             </div>
-            <div class="service-card reveal">
+            <div class="service-card reveal" data-modal="cybersecurity" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="cybersecurity">
+                <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span>
                 <div class="service-num">02</div>
                 <div class="service-title">Cybersecurity & Recovery</div>
                 <div class="service-desc">Ransomware recovery. Data rescue. Infrastructure rebuilt with future-proof security.</div>
             </div>
-            <div class="service-card reveal">
+            <div class="service-card reveal" data-modal="cloud" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="cloud">
+                <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span>
                 <div class="service-num">03</div>
                 <div class="service-title">Cloud Architecture</div>
                 <div class="service-desc">Microsoft 365, hybrid cloud, scalable infrastructure designed for growth.</div>
             </div>
-            <div class="service-card reveal">
+            <div class="service-card reveal" data-modal="ai-servers" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="ai-servers">
+                <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span>
                 <div class="service-num">04</div>
                 <div class="service-title">AI Server Solutions</div>
                 <div class="service-desc">Local AI with multi-GPU configurations. Private, powerful, yours.</div>
             </div>
-            <div class="service-card reveal">
+            <div class="service-card reveal" data-modal="custom" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="custom">
+                <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span>
                 <div class="service-num">05</div>
                 <div class="service-title">Custom Software</div>
-                <div class="service-desc">When your software can't do what you need, I build the tool that can, then keep it running. <a href="#custom" style="color:var(--dawn)">See builds ›</a></div>
+                <div class="service-desc">When your software can't do what you need, I build the tool that can, then keep it running. <span class="svc-more">See builds ›</span></div>
             </div>
-            <div class="service-card reveal">
+            <div class="service-card reveal" data-modal="cross-platform" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="cross-platform">
+                <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span>
                 <div class="service-num">06</div>
                 <div class="service-title">Cross-Platform Unity</div>
                 <div class="service-desc">Mac, Windows, Linux—seamlessly integrated. Virtualization expertise.</div>
             </div>
-            <div class="service-card reveal">
+            <div class="service-card reveal" data-modal="websites" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="websites">
+                <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span>
                 <div class="service-num">07</div>
                 <div class="service-title">Websites</div>
-                <div class="service-desc">Old site, and only a folder of files to show for it? I get it running, fix what's broken, put it live on your own hosting with a valid padlock, and make your changes fast. <a href="#websites" style="color:var(--dawn)">See how ›</a></div>
+                <div class="service-desc">Old site, and only a folder of files to show for it? I get it running, fix what's broken, put it live on your own hosting with a valid padlock, and make your changes fast. <span class="svc-more">See how ›</span></div>
             </div>
-            <div class="service-card reveal">
+            <div class="service-card reveal" data-modal="data" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="data">
+                <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></span>
                 <div class="service-num">08</div>
                 <div class="service-title">Data Analytics & Research</div>
                 <div class="service-desc">Turn raw data into actionable insight. Custom dashboards, trend analysis, and AI-driven research.</div>
@@ -1505,45 +1603,212 @@
         </div>
     </section>
 
-    <!-- Custom builds -->
-    <section class="custom" id="custom">
-      <div class="custom-wrap"> 
-        <div class="custom-head reveal">
+    <!-- Service pop-ups (2026-12-08): one dialog per service card. Ids double as hash links
+         (#custom and #websites keep working from old links). -->
+    <dialog class="svc-modal" id="forward-deployed" aria-labelledby="svc-t-01">
+      <div class="svc-panel">
+        <div class="svc-bar"><span class="svc-bar-num">01</span><span class="svc-bar-t" id="svc-t-01">Your Forward Deployed Engineer</span><button class="svc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="svc-body" data-lenis-prevent tabindex="-1">
+          <div class="custom-head">
+            <div class="section-label">Forward deployed engineer</div>
+            <h2 class="section-title">I work inside your business. <strong>Then I fix what's leaking.</strong></h2>
+            <p class="custom-then">Find the leak. Fix it.</p>
+            <p class="custom-lead">I work inside your business: I watch how the work really gets done, find where it loses hours or money, and fix it. It starts with a <strong>$450</strong> check of your biggest leak, credited to the fix. Then one fixed price for the fix, quoted before I start. If I find nothing worth fixing, you pay nothing.</p>
+          </div>
+          <ol class="web-path">
+            <li class="web-step"><span class="web-node"></span><span class="n">01</span><h3>Watch</h3><p>I see how the work really gets done.</p></li>
+            <li class="web-step"><span class="web-node"></span><span class="n">02</span><h3>Find</h3><p>A $450 check of your biggest leak of hours or money.</p></li>
+            <li class="web-step"><span class="web-node"></span><span class="n">03</span><h3>Quote</h3><p>One fixed price for the fix, quoted before I start. The $450 is credited.</p></li>
+            <li class="web-step"><span class="web-node"></span><span class="n">04</span><h3>Fix</h3><p>Built, handed over with a runbook, and kept running if you want.</p></li>
+          </ol>
+          <div class="builds-h">Done on my own business first</div>
+          <div class="builds svc-one">
+            <a class="build" href="https://daryllgomas.com/projects/invoicing/" target="_blank" rel="noopener"><span class="k">Proof</span><h3>My own business</h3><p>I run it on tools I built instead of rented software. AI is the main running cost.</p><span class="go">See the invoicing app ›</span></a>
+          </div>
+          <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="svc-modal" id="cybersecurity" aria-labelledby="svc-t-02">
+      <div class="svc-panel">
+        <div class="svc-bar"><span class="svc-bar-num">02</span><span class="svc-bar-t" id="svc-t-02">Cybersecurity &amp; Recovery</span><button class="svc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="svc-body" data-lenis-prevent tabindex="-1">
+          <div class="custom-head">
+            <div class="section-label">Cybersecurity &amp; Recovery</div>
+            <h2 class="section-title">When the worst happens, <strong>get it back</strong>.</h2>
+            <p class="custom-then">Then rebuild it safer.</p>
+            <p class="custom-lead">Ransomware recovery. Data rescue. Infrastructure rebuilt with future-proof security.</p>
+          </div>
+          <div class="web-promises">
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M8 24a16 16 0 1 0 5-11.6"/><path d="M8 6v8h8"/><path d="M24 16v9l6 4"/></svg>
+              <h3>Ransomware recovery</h3>
+              <p>I worked alongside the lead engineer on a client's break-in and ransomware attack over a weekend: test environments to plan the recovery, and project data recovered from off-site backups.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M6 12h36v26H6z"/><path d="M6 12l18 14 18-14"/><path d="M30 34l4 4 8-9"/></svg>
+              <h3>Data rescue</h3>
+              <p>More than ten years of a small office's email, about 136,000 messages, recovered from a Time Machine backup into a permanent archive that doesn't depend on any server or account.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="21" rx="3"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><path d="M24 29v5"/></svg>
+              <h3>Locked down</h3>
+              <p>Security reviews for every Mac (encryption, firewall, standard accounts, 2FA, updates, backups), encrypted NAS builds with snapshots, and a check that every machine is covered.</p>
+            </div>
+          </div>
+          <div class="builds-h">See how it works</div>
+          <div class="builds svc-two">
+            <a class="build" href="https://daryllgomas.com/projects/security-audit/" target="_blank" rel="noopener"><span class="k">Assessment</span><h3>Security audit</h3><p>A read-only sweep of a small network, then a report an owner can read: every finding ranked, each with a numbered fix.</p><span class="go">See how it works ›</span></a>
+            <a class="build" href="https://daryllgomas.com/projects/heimdall/" target="_blank" rel="noopener"><span class="k">Remote support</span><h3>Heimdall</h3><p>Open-source RustDesk, then locked down: a server I hardened myself, approval codes, passkey sign-in and no port forwarding.</p><span class="go">See how it works ›</span></a>
+          </div>
+          <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="svc-modal" id="cloud" aria-labelledby="svc-t-03">
+      <div class="svc-panel">
+        <div class="svc-bar"><span class="svc-bar-num">03</span><span class="svc-bar-t" id="svc-t-03">Cloud Architecture</span><button class="svc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="svc-body" data-lenis-prevent tabindex="-1">
+          <div class="custom-head">
+            <div class="section-label">Cloud Architecture</div>
+            <h2 class="section-title">Your email and files in the cloud, <strong>set up right</strong>.</h2>
+            <p class="custom-then">Then backed up to hardware you own.</p>
+            <p class="custom-lead">Microsoft 365, hybrid cloud, scalable infrastructure designed for growth.</p>
+          </div>
+          <div class="web-promises">
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M14 36h22a8 8 0 0 0 1-16 11 11 0 0 0-21-2 9 9 0 0 0-2 18z"/></svg>
+              <h3>Microsoft 365, day to day</h3>
+              <p>Users, licences, shared mailboxes and mail-flow fixes. I also set up Google Workspace for a client's move off OneDrive.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M6 12h36v26H6z"/><path d="M6 12l18 14 18-14"/></svg>
+              <h3>Email moves</h3>
+              <p>I moved every user of a design studio to a new email domain in Microsoft 365, and reworked the plan when real problems showed up. SPF, DKIM and DMARC set up so your mail arrives.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg>
+              <h3>Sign-in and backup</h3>
+              <p>MFA and Conditional Access in Entra ID, and Microsoft 365 backed up to a NAS in your office.</p>
+            </div>
+          </div>
+          <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="svc-modal" id="ai-servers" aria-labelledby="svc-t-04">
+      <div class="svc-panel">
+        <div class="svc-bar"><span class="svc-bar-num">04</span><span class="svc-bar-t" id="svc-t-04">AI Server Solutions</span><button class="svc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="svc-body" data-lenis-prevent tabindex="-1">
+          <div class="custom-head">
+            <div class="section-label">AI Server Solutions</div>
+            <h2 class="section-title">AI that runs <strong>in your building</strong>.</h2>
+            <p class="custom-then">Not someone else's.</p>
+            <p class="custom-lead">Local AI with multi-GPU configurations. Private, powerful, yours.</p>
+          </div>
+          <div class="web-promises">
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="12" rx="2"/><rect x="8" y="28" width="32" height="12" rx="2"/><path d="M14 14h2M14 34h2M24 20v8"/></svg>
+              <h3>I run my own</h3>
+              <p>A GPU server for local AI in my own server room. Speech and language models run on our own GPUs, with eight voice services always on.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M10 38V22M20 38V12M30 38V26M40 38V16"/><path d="M6 38h38"/></svg>
+              <h3>Tested before it's trusted</h3>
+              <p>I compare local models head to head in blind tests before one goes to work.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><path d="M8 22L24 8l16 14v18H8z"/><path d="M19 40V28h10v12"/></svg>
+              <h3>Private by design</h3>
+              <p>Built for your office, it keeps your documents on your own network.</p>
+            </div>
+          </div>
+          <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="svc-modal" id="custom" aria-labelledby="svc-t-05">
+      <div class="svc-panel">
+        <div class="svc-bar"><span class="svc-bar-num">05</span><span class="svc-bar-t" id="svc-t-05">Custom Software</span><button class="svc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="svc-body custom" data-lenis-prevent tabindex="-1">
+ 
+        <div class="custom-head">
             <div class="section-label">Custom builds</div>
             <h2 class="section-title">The question isn't what your software lets you do. It's <strong>what you need done</strong>.</h2>
             <p class="custom-then">Then I build it.</p>
             <p class="custom-lead">Off-the-shelf tools make your business work their way. I start from the job you need done, build the tool for it, and keep it running.</p>
         </div>
-        <div class="promises reveal">
+        <div class="promises">
             <div class="promise"><h3>Monitored, if you want it</h3><p>I can keep watching what I build, so problems get caught early.</p></div>
             <div class="promise"><h3>Standard parts</h3><p>Built from common, well-known tools, not a black box only I understand.</p></div>
             <div class="promise"><h3>Handed over with a runbook</h3><p>Written instructions come with every build, so you're never locked in to me.</p></div>
         </div>
-        <div class="builds-h reveal">See what I've built</div>
-        <div class="builds reveal">
+        <div class="builds-h">See what I've built</div>
+        <div class="builds">
             <a class="build" href="https://daryllgomas.com/projects/monitoring/" target="_blank" rel="noopener"><span class="k">Monitoring</span><h3>SENTINEL</h3><p>A low-power appliance that watches 18 hosts and 29 services, and turns raw alerts into one incident with the evidence attached.</p><span class="go">See how it works ›</span></a>
             <a class="build" href="https://daryllgomas.com/projects/heimdall/" target="_blank" rel="noopener"><span class="k">Remote support</span><h3>Heimdall</h3><p>Open-source RustDesk, then locked down: a server I hardened myself, approval codes, passkey sign-in and no port forwarding.</p><span class="go">See how it works ›</span></a>
             <a class="build" href="https://daryllgomas.com/projects/invoicing/" target="_blank" rel="noopener"><span class="k">Business app</span><h3>Invoicing &amp; CRM</h3><p>The app that runs my IT business, operated by an AI session: notes, invoice, PDF and email draft after every visit. I approve what goes out.</p><span class="go">See how it works ›</span></a>
         </div>
-      </div>
-    </section>
 
-    <!-- Websites -->
-    <section class="websites" id="websites">
-      <div class="web-wrap">
-        <div class="web-head reveal">
+          <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="svc-modal" id="cross-platform" aria-labelledby="svc-t-06">
+      <div class="svc-panel">
+        <div class="svc-bar"><span class="svc-bar-num">06</span><span class="svc-bar-t" id="svc-t-06">Cross-Platform Unity</span><button class="svc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="svc-body" data-lenis-prevent tabindex="-1">
+          <div class="custom-head">
+            <div class="section-label">Cross-Platform Unity</div>
+            <h2 class="section-title">Mac, Windows and Linux, <strong>working as one</strong>.</h2>
+            <p class="custom-then">25 years across all three.</p>
+            <p class="custom-lead">Mac, Windows, Linux—seamlessly integrated. Virtualization expertise.</p>
+          </div>
+          <div class="web-promises">
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="24" rx="3"/><path d="M18 40h12M24 32v8"/></svg>
+              <h3>Mac</h3>
+              <p>I traced recurring Mac kernel panics through the logs to the real cause and fixed it, and wrote the standard setup steps for every new Mac and Windows machine.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36" rx="2"/><path d="M18 14h12M18 20h12M18 26h12"/><circle cx="24" cy="35" r="1.5"/></svg>
+              <h3>Windows servers</h3>
+              <p>I built a domain controller for a design studio: Windows Server, Active Directory and DNS, enrolled in monitoring and endpoint protection.</p>
+            </div>
+            <div class="web-promise">
+              <svg class="web-ico" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3"/><rect x="11" y="15" width="11" height="8"/><rect x="26" y="15" width="11" height="8"/><rect x="11" y="26" width="11" height="7"/><rect x="26" y="26" width="11" height="7"/></svg>
+              <h3>Virtualization</h3>
+              <p>My own server room runs a virtualization host with four single-purpose VMs on a segmented network. Alongside the lead engineer, I re-planned a studio's Hyper-V servers for its move to a colocation site.</p>
+            </div>
+          </div>
+          <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="svc-modal" id="websites" aria-labelledby="svc-t-07">
+      <div class="svc-panel">
+        <div class="svc-bar"><span class="svc-bar-num">07</span><span class="svc-bar-t" id="svc-t-07">Websites</span><button class="svc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="svc-body websites" data-lenis-prevent tabindex="-1">
+
+        <div class="web-head">
             <div class="section-label">Websites</div>
             <h2 class="section-title">Your website, <strong>back in your hands</strong>.</h2>
             <p class="custom-then">Then I keep it running.</p>
             <p class="custom-lead">Send me whatever you have, even just a folder of old files. I get it working, fix what's broken, and put it live on your own hosting and domain, with a valid SSL certificate.</p>
         </div>
-        <ol class="web-path reveal">
+        <ol class="web-path">
             <li class="web-step"><span class="web-node"></span><span class="n">01</span><h3>Send what you have</h3><p>Even just a folder of old files, dropped in a simple shared folder.</p></li>
             <li class="web-step"><span class="web-node"></span><span class="n">02</span><h3>Running again</h3><p>The old site working, and the broken pieces fixed.</p></li>
             <li class="web-step"><span class="web-node"></span><span class="n">03</span><h3>Live, with the padlock</h3><p>On your own hosting and domain, with a valid SSL certificate.</p></li>
             <li class="web-step"><span class="web-node"></span><span class="n">04</span><h3>Kept up to date</h3><p>Your changes, asked for in your own words.</p></li>
         </ol>
-        <div class="web-promises reveal">
+        <div class="web-promises">
             <div class="web-promise">
                 <svg class="web-ico" viewBox="0 0 48 48"><path d="M8 9h32v22H22l-9 8v-8H8z"/><path d="M15 17h18M15 23h12"/></svg>
                 <h3>Changes in your own words</h3>
@@ -1560,8 +1825,36 @@
                 <p>A simple shared folder for sending files, and a private preview when you want to see changes first.</p>
             </div>
         </div>
+
+          <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
+        </div>
       </div>
-    </section>
+    </dialog>
+
+    <dialog class="svc-modal" id="data" aria-labelledby="svc-t-08">
+      <div class="svc-panel">
+        <div class="svc-bar"><span class="svc-bar-num">08</span><span class="svc-bar-t" id="svc-t-08">Data Analytics &amp; Research</span><button class="svc-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="svc-body" data-lenis-prevent tabindex="-1">
+          <div class="custom-head">
+            <div class="section-label">Data Analytics &amp; Research</div>
+            <h2 class="section-title">Raw data in. <strong>A clear answer out.</strong></h2>
+            <p class="custom-then">Tested against chance before it's trusted.</p>
+            <p class="custom-lead">Turn raw data into actionable insight. Custom dashboards, trend analysis, and AI-driven research.</p>
+          </div>
+          <div class="svc-stats">
+            <div class="svc-stat"><b>20.1M</b><span>price bars across 2,372 symbols</span></div>
+            <div class="svc-stat"><b>70+</b><span>live dashboard screens across four apps</span></div>
+            <div class="svc-stat"><b>365,868</b><span>rule variants tested against chance in one run</span></div>
+            <div class="svc-stat"><b>54,779</b><span>data gaps logged and left empty, never filled in</span></div>
+          </div>
+          <p class="svc-note">My own market-data platform, personal research and not for sale: collectors pull the data in, checks flag anything stale or missing, and dashboards show it. Figures as of 30 November 2026.</p>
+          <div class="builds svc-one">
+            <a class="build" href="https://daryllgomas.com/projects/market-data/" target="_blank" rel="noopener"><span class="k">Data platform</span><h3>Market data</h3><p>Collectors, time-series stores, analytics and dashboards on two home servers. Every signal is graded against what happened next.</p><span class="go">See how it works ›</span></a>
+          </div>
+          <div class="svc-foot"><button class="svc-cta" type="button" data-svc-contact>Let's talk <span>›</span></button></div>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Results Section -->
     <section class="results" id="results">
@@ -1752,6 +2045,139 @@
             form.addEventListener('touchstart', arm, { passive: true });
         })();
 
+    </script>
+    <script>
+    // Service pop-ups (2026-12-08). Each card opens its own <dialog>; the dialog's id is its hash,
+    // so #custom and #websites (old links) still land on the right content.
+    (function () {
+        var cards = document.querySelectorAll('.service-card[data-modal]');
+        if (!cards.length || typeof HTMLDialogElement === 'undefined') return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var phone = window.matchMedia('(max-width: 768px)');
+        var EASE = 'cubic-bezier(.2,.8,.2,1)';
+        var current = null, origin = null, busy = false;
+
+        function cardFor(id) { return document.querySelector('.service-card[data-modal="' + id + '"]'); }
+        function lenis() { return window.__dawnLenis; }
+
+        function lock(on) {
+            var root = document.documentElement;
+            if (on) {
+                var gap = window.innerWidth - root.clientWidth;
+                if (gap > 0) document.body.style.paddingRight = gap + 'px';
+                root.classList.add('svc-lock');
+                if (lenis()) lenis().stop();
+            } else {
+                root.classList.remove('svc-lock');
+                document.body.style.paddingRight = '';
+                if (lenis()) lenis().start();
+            }
+        }
+
+        function fromTransform(panel, card) {
+            if (phone.matches) return 'translateY(100%)';
+            var p = panel.getBoundingClientRect(), c = card.getBoundingClientRect();
+            return 'translate(' + (c.left - p.left) + 'px,' + (c.top - p.top) + 'px) scale(' +
+                (c.width / p.width) + ',' + (c.height / p.height) + ')';
+        }
+
+        function open(id, opts) {
+            var dlg = document.getElementById(id);
+            if (!dlg || !dlg.classList.contains('svc-modal') || busy) return;
+            if (current === dlg) return;
+            if (current) closeNow(current);
+            origin = cardFor(id);
+            current = dlg;
+            lock(true);
+            dlg.showModal();
+            var panel = dlg.querySelector('.svc-panel');
+            var body = dlg.querySelector('.svc-body');
+            body.scrollTop = 0;
+            body.focus({ preventScroll: true });
+            if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+            if (reduce.matches || !panel.animate) return;
+            var from = (opts && opts.fromCard === false) ? 'translateY(24px) scale(.98)' : fromTransform(panel, origin);
+            panel.animate([{ transform: from, opacity: phone.matches ? 1 : .4 }, { transform: 'none', opacity: 1 }],
+                { duration: phone.matches ? 480 : 620, easing: EASE });
+        }
+
+        function finish(dlg) {
+            dlg.classList.remove('closing');
+            if (dlg.open) dlg.close();
+            lock(false);
+            if (location.hash === '#' + dlg.id) history.replaceState(null, '', location.pathname + location.search);
+            if (origin) origin.focus({ preventScroll: true });
+            current = null; busy = false;
+        }
+        function closeNow(dlg) { finish(dlg); }
+
+        function close(then) {
+            var dlg = current;
+            if (!dlg || busy) return;
+            busy = true;
+            var panel = dlg.querySelector('.svc-panel');
+            dlg.classList.add('closing');
+            var fired = false;
+            var done = function () { if (fired) return; fired = true; finish(dlg); if (then) then(); };
+            if (reduce.matches || !panel.animate || !origin) { done(); return; }
+            var to = fromTransform(panel, origin);
+            var a = panel.animate([{ transform: 'none', opacity: 1 }, { transform: to, opacity: phone.matches ? 1 : 0 }],
+                { duration: phone.matches ? 340 : 400, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+            a.onfinish = function () { done(); a.cancel(); };
+            setTimeout(function () { if (!fired) { a.cancel(); done(); } }, 600);   // a busy frame can't hold it open
+        }
+
+        cards.forEach(function (card) {
+            card.addEventListener('click', function (e) {
+                if (e.target.closest('a')) return;
+                open(card.getAttribute('data-modal'));
+            });
+            card.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card.getAttribute('data-modal')); }
+            });
+        });
+
+        document.querySelectorAll('.svc-modal').forEach(function (dlg) {
+            dlg.querySelector('.svc-x').addEventListener('click', function () { close(); });
+            dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });   // Esc
+            dlg.addEventListener('keydown', function (e) {                                   // keep Tab inside the pop-up
+                if (e.key !== 'Tab') return;
+                var f = Array.prototype.filter.call(dlg.querySelectorAll('a[href],button,[tabindex="0"]'),
+                    function (el) { return el.offsetParent !== null; });
+                if (!f.length) return;
+                var first = f[0], last = f[f.length - 1], a = document.activeElement;
+                if (e.shiftKey && (a === first || !dlg.contains(a) || a === dlg.querySelector('.svc-body'))) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+            });
+            dlg.addEventListener('close', function () { if (current === dlg) finish(dlg); });
+            dlg.addEventListener('click', function (e) {                                     // click outside the panel
+                if (e.target === dlg) close();
+            });
+            dlg.querySelectorAll('[data-svc-contact]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    close(function () {
+                        var c = document.getElementById('contact');
+                        if (!c) return;
+                        if (lenis()) lenis().scrollTo(c); else c.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+                    });
+                });
+            });
+        });
+
+        function fromHash(first) {
+            var id = decodeURIComponent(location.hash.slice(1));
+            if (!id || !cardFor(id)) return;
+            var services = document.getElementById('services');
+            if (first && services) {
+                var y = services.getBoundingClientRect().top + window.scrollY;
+                if (lenis()) lenis().scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+            }
+            setTimeout(function () { open(id, first ? { fromCard: false } : null); }, first ? 120 : 0);
+        }
+        window.addEventListener('hashchange', function () { fromHash(false); });
+        if (document.readyState === 'complete') fromHash(true);
+        else window.addEventListener('load', function () { fromHash(true); });
+    })();
     </script>
     <script src="https://bigpicsolutions.com/support/support.js" defer></script>
 </body>
