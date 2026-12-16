@@ -379,7 +379,7 @@ body.gh-menu-open { overflow: hidden; }
 }
 .nt-callout svg { width: 16px; height: 16px; fill: none; stroke: var(--dawn); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .nt-callout.a { left: 1rem; top: 0.55rem; }
-.nt-callout.b { right: -1.75rem; top: 46%; }
+.nt-callout.b { left: 9.4rem; top: 0.55rem; }
 .nt-callout.c { left: -1rem; bottom: 0.35rem; }
 .nt-callout.d { right: -0.5rem; bottom: 0.35rem; }
 
@@ -439,7 +439,7 @@ body.gh-menu-open { overflow: hidden; }
     content: "NEVER";
     position: absolute;
     right: -0.5rem;
-    top: -1.5rem;
+    bottom: -2.2rem;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(6rem, 16vw, 12rem);
@@ -472,16 +472,16 @@ body.gh-menu-open { overflow: hidden; }
     background: radial-gradient(circle, rgba(239, 131, 84, 0.18) 0%, rgba(239, 131, 84, 0.04) 70%);
     box-shadow: 0 0 24px rgba(239, 131, 84, 0.28);
 }
-.nt-x svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--light); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.nt-x svg { width: 2rem; height: 2rem; fill: none; stroke: var(--light); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nt-x::after {
     content: "";
     position: absolute;
-    width: 125%;
-    height: 2.5px;
+    width: 100%;
+    height: 2px;
     background: var(--coral);
     transform: rotate(-45deg);
     border-radius: 2px;
-    box-shadow: 0 0 0 2.5px rgba(10, 15, 26, 0.9);
+    box-shadow: 0 0 0 1.25px rgba(10, 15, 26, 0.75);
 }
 .nt-never-t { font-family: var(--font-display); font-size: clamp(1.3rem, 2.3vw, 1.6rem); font-weight: 500; line-height: 1.25; }
 .nt-never-t em { font-style: normal; color: var(--coral); font-weight: 600; }
@@ -649,13 +649,16 @@ body.gh-menu-open { overflow: hidden; }
     .gh-nav { padding-left: max(2rem, env(safe-area-inset-left, 0px)); padding-right: max(2rem, env(safe-area-inset-right, 0px)); }
     .gh-nav ul { gap: 1.5rem; }
     .nt-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .nt-callout.b { right: -0.5rem; }
     .nt-callout.c { left: 0; }
+    .nt-callout.b { left: 8.9rem; }
+    .nt-letter-tag { right: 0.5rem; letter-spacing: 0.1em; }
     .nt-callout.d { right: 0; }
 }
-@media (max-width: 900px) {
+@media (max-width: 980px) {
     .nt-hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
     .nt-letter-stage { max-width: 560px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 900px) {
     .nt-never, .nt-verify, .nt-two, .nt-band, .nt-find { grid-template-columns: minmax(0, 1fr); }
     .nt-band > div + div, .nt-find > div + div { border-left: 0; border-top: 1px solid rgba(232, 184, 125, 0.16); }
     .nt-never-panel { padding: 2.25rem 1.75rem 2rem; }
@@ -678,7 +681,7 @@ body.gh-menu-open { overflow: hidden; }
     .nt-callouts { position: static; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
     .nt-callout { position: static; }
     .nt-never-panel { padding: 2rem 1.25rem 1.5rem; }
-    .nt-never-panel::before { opacity: 0.55; top: -0.75rem; }
+    .nt-never-panel::before { opacity: 0.5; bottom: -1.2rem; }
     .nt-never li { grid-template-columns: 3.25rem minmax(0, 1fr); gap: 1rem; }
     .nt-x { width: 3.25rem; height: 3.25rem; }
     .nt-x svg { width: 1.5rem; height: 1.5rem; }
@@ -753,22 +756,23 @@ body.gh-menu-open { overflow: hidden; }
             </div>
 
             <div class="nt-letter-stage">
-                <figure class="nt-letter" aria-label="A sample of what one of my notes looks like">
-                    <span class="nt-letter-tag">What a real one looks like</span>
+                <figure class="nt-letter" aria-label="An example of what one of my notes looks like">
+                    <!-- TODO-DARYLL: this sample note is an example I wrote. Swap in your real first-note wording (subject and body) so it matches what owners actually get. -->
+                    <span class="nt-letter-tag">An example</span>
                     <div class="nt-letter-meta">
                         <div><b>From:</b> Daryll Gomas, Big Pic Solutions</div>
-                        <div><b>Subject:</b> A quick note about your website</div>
+                        <div><b>Subject:</b> Your website</div>
                     </div>
                     <div class="nt-letter-body">
-                        <p>Hi, I'm Daryll, an IT guy here in Portland. I ran a free check of what anyone can see of your website and email from the outside. Two things turned up:</p>
-                        <p>1. <span class="hl">[the finding, in plain words]</span><br>2. <span class="hl">[the fix, in plain words]</span></p>
-                        <p>You don't need to click anything. Your IT person can confirm both with any free tool.</p>
+                        <p>Hi, I'm Daryll, an IT guy here in Portland. I ran a free check of what anyone can see of your website and email from the outside. One thing is worth fixing:</p>
+                        <p><span class="hl">Anyone can send email that looks like yours.</span><br><span class="hl">[how I'd fix it, in plain words]</span></p>
+                        <p>You don't need to click anything. Your IT person can confirm this with any free tool.</p>
                     </div>
                     <div class="nt-letter-sign"><b>Daryll Gomas</b> · Big Pic Solutions · Portland<br>Reply "no thanks" and I won't write again.</div>
                 </figure>
                 <div class="nt-callouts" aria-hidden="true">
-                    <span class="nt-callout a"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Plain text</span>
-                    <span class="nt-callout b"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>No links</span>
+                    <span class="nt-callout a"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>No deadline</span>
+                    <span class="nt-callout b"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Nothing to click</span>
                     <span class="nt-callout c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>No attachments</span>
                     <span class="nt-callout d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Signed with my name</span>
                 </div>
@@ -797,12 +801,12 @@ body.gh-menu-open { overflow: hidden; }
                 <li class="nt-check">
                     <svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M6 34a18 18 0 0 1 36 0z"/><path d="M6 34a18 18 0 0 1 36 0"/><path d="M24 34l9-11"/><circle cx="24" cy="34" r="2.5"/></svg>
                     <h3>Speed</h3>
-                    <p>How quickly your site loads, on a phone and on a computer.</p>
+                    <p>How quickly your site loads for the people visiting it.</p>
                 </li>
                 <li class="nt-check">
                     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-6 6-6 30 0 36M24 6c6 6 6 30 0 36"/></svg>
                     <h3>Your domain</h3>
-                    <p>Your web address: when it's due to renew, and how its records are set up.</p>
+                    <p>Your web address, and how its public records are set up.</p>
                 </li>
             </ul>
 
@@ -828,7 +832,7 @@ body.gh-menu-open { overflow: hidden; }
                 <div class="nt-section-head">
                     <p class="nt-eyebrow">What I never do</p>
                     <h2 id="nt-never">In a note like this, I <strong>never</strong>&nbsp;…</h2>
-                    <p class="nt-lead">If a message that says it's from me does any of these, it isn't from me. Delete it.</p>
+                    <p class="nt-lead">If a first note about your website or email does any of these, it isn't from me. Delete it.</p>
                 </div>
                 <ul class="nt-never">
                     <li>
