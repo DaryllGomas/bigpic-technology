@@ -564,7 +564,8 @@ body.gh-menu-open { overflow: hidden; }
     padding: 0.3rem 0.6rem;
 }
 
-/* ---------- No thanks + Who I am ---------- */
+/* ---------- Who I am (top right of the hero since 2026-12-16) ---------- */
+.nt-hero-me { align-self: center; }
 .nt-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem; align-items: stretch; }
 .nt-card {
     position: relative;
@@ -752,29 +753,23 @@ body.gh-menu-open { overflow: hidden; }
                 </ul>
             </div>
 
-            <div class="nt-letter-stage">
-                <figure class="nt-letter" aria-label="An example of what one of my notes looks like">
-                    <!-- The real Trust v2 first note (Helm default wording since 2026-12-16), names swapped for an example. -->
-                    <span class="nt-letter-tag">An example</span>
-                    <div class="nt-letter-meta">
-                        <div><b>From:</b> Daryll Gomas, Big Pic Solutions</div>
-                        <div><b>Subject:</b> Your website</div>
+            <!-- Daryll 2026-12-16: "move the who am i to the top right and replace the example thing" -->
+            <div class="nt-card nt-hero-me">
+                <p class="nt-eyebrow">Who I am</p>
+                <div class="nt-me">
+                    <div class="nt-mono" aria-hidden="true">DG</div>
+                    <div>
+                        <p class="nt-me-name">Daryll Gomas</p>
+                        <p class="nt-me-role">Big Pic Solutions · Portland, Oregon</p>
+                        <p>I've spent 25 years in IT, security and identity. I've been a senior engineer looking after Microsoft&nbsp;365, Entra&nbsp;ID, and Apple and Windows fleets. Big Pic Solutions is my own business, here in Portland.</p>
                     </div>
-                    <div class="nt-letter-body">
-                        <p>Hi Alex,</p>
-                        <p>I'm Daryll Gomas, here in Portland. I've worked in IT for 25 years and started Big Pic Solutions in 2014. I'm sure you're well aware attackers are using AI now, so defenders should too. I built an AI system that checks local businesses from the outside, the same way an attacker would, and lets owners know what it finds.</p>
-                        <p>Here's what yours turned up:<br>&bull; <span class="hl">Anyone can send email that looks like yours.</span> Fix: Add a DMARC record so mail providers turn away mail that fakes your address.<br>&bull; <span class="hl">Your security certificate runs out soon.</span> Fix: Renew the security certificate and turn on automatic renewal.</p>
-                        <p>Whoever handles your IT can fix these quickly. If you don't have someone and you'd like a hand with it, just let me know.</p>
-                        <p>You don't need to click anything. Your IT person can confirm all of this in a few minutes, or search "Big Pic Solutions Portland" to look me up. There's nothing to sign up for and no deadline.</p>
-                    </div>
-                    <div class="nt-letter-sign"><b>Daryll Gomas</b> · Big Pic Solutions · Portland, Oregon<br>(503) 908-9466 · technology.bigpicsolutions.com/note</div>
-                </figure>
-                <div class="nt-callouts" aria-hidden="true">
-                    <span class="nt-callout a"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>No deadline</span>
-                    <span class="nt-callout b"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Nothing to click</span>
-                    <span class="nt-callout c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>No attachments</span>
-                    <span class="nt-callout d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Signed with my name</span>
                 </div>
+                <div class="nt-facts">
+                    <div class="nt-fact"><b>25 years</b><span>in IT, security and identity</span></div>
+                    <div class="nt-fact"><b>Portland</b><span>Oregon, local</span></div>
+                    <div class="nt-fact"><b>Human + AI</b><span>AI helps, I decide</span></div>
+                </div>
+                <a class="nt-more" href="https://daryllgomas.com/" target="_blank">More about me at daryllgomas.com ›</a>
             </div>
         </header>
 
@@ -906,39 +901,6 @@ body.gh-menu-open { overflow: hidden; }
             </div>
         </section>
 
-        <!-- 5. No thanks + 6. Who I am -->
-        <section class="nt-wrap nt-section" aria-label="Opting out, and who I am">
-            <div class="nt-two">
-                <div class="nt-card">
-                    <p class="nt-eyebrow">Rather I didn't write again?</p>
-                    <h2>Just say so.</h2>
-                    <div class="nt-reply">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
-                        <span class="nt-reply-bubble">no thanks</span>
-                    </div>
-                    <p>Reply with those two words and <b>I won't write again.</b> No questions, no hard feelings.</p>
-                    <p class="nt-card-foot">No form to fill in and no unsubscribe link to click. A plain reply is all it takes.</p>
-                </div>
-
-                <div class="nt-card">
-                    <p class="nt-eyebrow">Who I am</p>
-                    <div class="nt-me">
-                        <div class="nt-mono" aria-hidden="true">DG</div>
-                        <div>
-                            <p class="nt-me-name">Daryll Gomas</p>
-                            <p class="nt-me-role">Big Pic Solutions · Portland, Oregon</p>
-                            <p>I've spent 25 years in IT, security and identity. I've been a senior engineer looking after Microsoft&nbsp;365, Entra&nbsp;ID, and Apple and Windows fleets. Big Pic Solutions is my own business, here in Portland.</p>
-                        </div>
-                    </div>
-                    <div class="nt-facts">
-                        <div class="nt-fact"><b>25 years</b><span>in IT, security and identity</span></div>
-                        <div class="nt-fact"><b>Portland</b><span>Oregon, local</span></div>
-                        <div class="nt-fact"><b>Human + AI</b><span>AI helps, I decide</span></div>
-                    </div>
-                    <a class="nt-more" href="https://daryllgomas.com/" target="_blank">More about me at daryllgomas.com ›</a>
-                </div>
-            </div>
-        </section>
 
         <section class="nt-wrap nt-close" aria-label="Closing">
             <p>If something in my note helped, <strong>good.</strong> That's all it was for.</p>
