@@ -22,7 +22,10 @@
     <meta name="twitter:description" content="Remote help from Daryll at Big Pic Solutions for your Windows PC or Mac. He connects over the internet and helps you while you watch.">
     <meta name="twitter:image" content="https://technology.bigpicsolutions.com/assets/img/share/help.jpg">
 
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" href="/assets/img/brand/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/brand/a-transparent-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/brand/android-icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/brand/apple-touch-icon-180.png">
     <!-- Same font request as index.html. Nothing new is loaded. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +113,7 @@ body.gh-menu-open { overflow: hidden; }
     text-decoration: none;
 }
 .gh-logo svg { width: 32px; height: 32px; flex: none; }
+.gh-logo img { width: 32px; height: 32px; flex: none; display: block; }
 .gh-nav ul { display: flex; align-items: center; gap: 2.5rem; }
 .gh-nav ul a {
     font-family: var(--font-display);
@@ -366,14 +370,7 @@ body.gh-menu-open { overflow: hidden; }
 
     <nav class="gh-nav" aria-label="Main">
         <a href="https://bigpicsolutions.com" class="gh-logo">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <circle cx="16" cy="16" r="12"/>
-                <circle cx="16" cy="16" r="4"/>
-                <line x1="16" y1="4" x2="16" y2="8"/>
-                <line x1="16" y1="24" x2="16" y2="28"/>
-                <line x1="4" y1="16" x2="8" y2="16"/>
-                <line x1="24" y1="16" x2="28" y2="16"/>
-            </svg>
+            <img src="/assets/img/brand/a-transparent-32.png" srcset="/assets/img/brand/a-transparent-32.png 1x, /assets/img/brand/a-transparent-64.png 2x, /assets/img/brand/a-transparent-128.png 3x" width="32" height="32" alt="">
             BIG PIC SOLUTIONS
         </a>
 
