@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reports — AI &amp; Technology Insights | Big Pic Solutions</title>
     <meta name="robots" content="noindex">
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" href="/assets/img/brand/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/brand/a-transparent-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/brand/android-icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/brand/apple-touch-icon-180.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -104,14 +107,21 @@
         }
 
         .logo-mark {
-            width: 32px;
-            height: 32px;
+            width: 44px;
+            height: 44px;
             position: relative;
+            margin: -6px 0;  /* a 44px emblem in the 32px space: the bar keeps its height */
         }
 
         .logo-mark svg {
             width: 100%;
             height: 100%;
+        }
+
+        .logo-mark img {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         nav ul {
@@ -441,14 +451,7 @@
     <nav>
         <a href="https://bigpicsolutions.com" class="logo">
             <div class="logo-mark">
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="16" cy="16" r="12"/>
-                    <circle cx="16" cy="16" r="4"/>
-                    <line x1="16" y1="4" x2="16" y2="8"/>
-                    <line x1="16" y1="24" x2="16" y2="28"/>
-                    <line x1="4" y1="16" x2="8" y2="16"/>
-                    <line x1="24" y1="16" x2="28" y2="16"/>
-                </svg>
+                <img src="/assets/img/brand/emblem-tight-44.png" srcset="/assets/img/brand/emblem-tight-44.png 1x, /assets/img/brand/emblem-tight-88.png 2x, /assets/img/brand/emblem-tight-132.png 3x" width="44" height="44" alt="">
             </div>
             BIG PIC SOLUTIONS
         </a>
